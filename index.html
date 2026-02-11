@@ -41,3 +41,30 @@
         if (e.key === 'Enter') addTask();
     });
 </script>
+<!-- Dark Mode Toggle -->
+<div class="toggle-container">
+    <label for="darkModeToggle">Dark Mode</label>
+    <div class="toggle-switch" id="darkModeToggle"></div>
+</div>
+
+<script>
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    
+    // Load saved preference
+    if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+        darkModeToggle.classList.add('active');
+    }
+    
+    darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        darkModeToggle.classList.toggle('active');
+        
+        // Save preference
+        if (document.body.classList.contains('dark-mode')) {
+            localStorage.setItem('darkMode', 'enabled');
+        } else {
+            localStorage.setItem('darkMode', 'disabled');
+        }
+    });
+</script>
